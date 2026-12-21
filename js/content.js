@@ -1,5 +1,5 @@
 /* All the words, links and photos on the site. Edit this file to change text.
-   cell = what this part does in a real cell, body = your story, try = the hint for things to do there. */
+   cell = what this part does in a real cell, body = your story, try = what to watch for when the journey stops there. */
 const LI = id => "https://www.linkedin.com/feed/update/urn:li:activity:" + id + "/";
 window.STOPS = [
   { id: "home", organelle: "Nucleus", color: "#8a4fd3", title: "Mysuru", when: "Where the code comes from", from: 2021, lane: 0,
@@ -38,7 +38,7 @@ window.STOPS = [
       "I hold the Deutschlandstipendium for two years running, sponsored by the Fritz and Margot Faudi Foundation."],
     pics: [["stipend", "At the scholarship evening in Darmstadt"]],
     links: [["Scholarship post", LI("7427486127697063937")]],
-    try: "Collect the four gene parts in order (promoter, RBS, gene, terminator) and bring each one to the ring." },
+    try: "Watch the four gene parts click into the ring." },
   { id: "immuno", organelle: "PD-L1", color: "#d63d2f", title: "Learning cancer immunotherapy live", when: "TU Darmstadt, March 2026", from: 2026.2, lane: 1,
     cell: "A surface protein that tells immune cells to stand down. Many tumours use it to hide.",
     body: ["For the Immunotherapy Against Cancer module I started from zero and streamed the work on YouTube: three live sessions, more than 10 hours in all, lunch included.",
@@ -53,14 +53,14 @@ window.STOPS = [
       "The team came home with 2nd place for Public Inspiration and 3rd for Translation Potential."],
     pics: [["sens3", "On stage at SensUs 2026. Photo: Epix Visuals, Levi Baruch"], ["sens2", "The team in Eindhoven"], ["sens1", "At TU/e in Eindhoven"], ["night", "On stage at the Night of Science, Frankfurt"], ["lab", "In the lab, one month before the competition"], ["team", "The team at the start, in Darmstadt"]],
     links: [["My post from Eindhoven", LI("7504971015676960770")], ["Night of Science post", LI("7475650329460531201")], ["One month to go", LI("7485611982889328640")], ["Read the 53-page results document", "https://cms.sensus.org/uploads/tucansense2026_c64d6faec5.pdf"]],
-    try: "Swim into a levodopa molecule and carry it to the receptor. Watch the signal." },
+    try: "Watch levodopa bind to the receptor and the signal jump." },
   { id: "futury", organelle: "Lysosome", color: "#5b9c1f", title: "2nd place at Futury", when: "Start-up Summer School, July 2026", from: 2026.55, lane: 2,
     cell: "Full of enzymes that break worn-out material into parts the cell can use again.",
     body: ["Our team did the same with clothes. texscAvengers uses heat-stable enzymes to break mixed textile waste into feedstocks for medicines, cosmetics and supplements.",
       "23 early-career scientists, four days in Darmstadt and Frankfurt, one jury. We took 2nd place, with a spot in Futury's Lab2Market programme."],
     pics: [["futury", "texscAvengers with the 2nd place ticket. Photo: Markus Laubvogel"], ["group", "Start-up Summer School 2026. Photo: Markus Laubvogel"]],
     links: [["TU Darmstadt article", "https://www.tu-darmstadt.de/universitaet/aktuelles_meldungen/einzelansicht_578688.de.jsp"], ["Biology department news", "https://www.bio.tu-darmstadt.de/aktuelles/news_details_85248.de.jsp"], ["My post", LI("7505989331942133760")]],
-    try: "Swim through the textile fibres to cut them up." },
+    try: "Watch the enzymes cut up the textile fibres." },
   { id: "l2m", organelle: "Golgi apparatus", color: "#c23fa0", title: "Lab to Market", when: "Started December 2026", from: 2026.96, lane: 3,
     cell: "Sorts what the cell has made, packs it and ships it to where it is needed.",
     body: ["My channel on how discoveries become products: biotech, medtech and pharma news, wild start-up bets, and how it all works.",
@@ -72,8 +72,7 @@ window.STOPS = [
       "I make YouTube videos on the biology of getting stronger: muscle, fat loss and nutrition, explained the way a biologist would.",
       "I also wanted a better training app, so I built one with AI tools. Recomp HQ plans my workouts and tracks weights, meals, sleep and progress."],
     pics: [["gym", "From \u201cThe Muscle Secret People Don\u2019t Talk About\u201d", "https://www.youtube.com/watch?v=60w35X7Yb0M"], ["recomp1", "Recomp HQ, my own app: a real training day"], ["recomp2", "My trophy room: 19 of 25 badges so far"]],
-    links: [["Watch the full video", "https://www.youtube.com/watch?v=60w35X7Yb0M"], ["My YouTube channel", "https://www.youtube.com/@amrutharunbelawadi"]],
-    try: "Pick up the yellow ATP. It powers your dash." },
+    links: [["Watch the full video", "https://www.youtube.com/watch?v=60w35X7Yb0M"], ["My YouTube channel", "https://www.youtube.com/@amrutharunbelawadi"]] },
   { id: "next", organelle: "Exocytosis", color: "#1f9fb8", title: "What leaves the cell next", when: "India, from late 2027", from: 2027.8, lane: 2,
     cell: "A vesicle meets the membrane, opens, and its contents go out into the world.",
     body: ["After the master's I'm moving back to India to work where life science meets business: strategy, consulting and commercial roles in pharma, biotech and medtech.",
@@ -84,3 +83,59 @@ window.LANES = ["Study", "Research", "Science to business", "Making and sharing"
 /* one letter = one amino acid: [name, codon, kind] */
 window.AA = { A: ["alanine", "GCU", "oily"], M: ["methionine, the start signal", "AUG", "oily"], R: ["arginine", "CGU", "plus"], U: ["selenocysteine, the rare 21st amino acid", "UGA", "rare"], T: ["threonine", "ACU", "polar"], H: ["histidine", "CAU", "plus"], N: ["asparagine", "AAU", "polar"], B: ["Asx: asparagine or aspartate", "RAY", "polar"], E: ["glutamate", "GAA", "minus"], L: ["leucine", "CUU", "oily"], W: ["tryptophan", "UGG", "oily"], D: ["aspartate", "GAU", "minus"], I: ["isoleucine", "AUU", "oily"] };
 window.KIND = { oily: "#ffb01f", plus: "#3f7bff", minus: "#ff4b3e", polar: "#22b573", rare: "#ff5fb0" };
+
+/* Portfolio, in the order shown. groups: business, research, building. A project can be in two.
+   Everything else on its page comes from the stop with the same id above. */
+window.PROJECTS = [
+  { id: "tucan", groups: ["business", "research"], thumb: "sens3", line: "A levodopa sensor for people with Parkinson's, built around 36 interviews.",
+    problem: "86% of the neurologists we interviewed had no objective patient data between visits.", role: "Led public affairs and social media. Also worked on molecular recognition, the business plan and documentation.", result: "2nd place for Public Inspiration and 3rd for Translation Potential at SensUs 2026." },
+  { id: "futury", title: "texscAvengers at Futury", groups: ["business"], thumb: "futury", line: "Enzymes that turn mixed textile waste into useful feedstocks. 2nd place.",
+    problem: "Clothes made of mixed fibres are hard to take apart and use again.", role: "Part of the texscAvengers team, in a four-day summer school with 23 early-career scientists.", result: "2nd place, and a spot in Futury's Lab2Market programme." },
+  { id: "l2m", groups: ["business", "building"], line: "My channel on how discoveries become products.",
+    problem: "Discoveries make the news. How they become products mostly doesn't.", role: "I run the channel.", result: "Started in December 2026, with a source for every claim." },
+  { id: "hack", groups: ["business", "research"], thumb: "hack", line: "Breaking down a toxic pollutant with fungal enzymes. Community Impact Award.",
+    problem: "Phenol from industry is toxic in water, even at low levels.", role: "Worked on predicting the enzymes and pitched it, with Guru Darshan and Mayur.", result: "Community Impact Award, with 65 other teams from across India." },
+  { id: "immuno", title: "PD-L1 immunotherapy proposal", groups: ["research"], thumb: "immuno", line: "A cancer immunotherapy proposal, researched live on YouTube.",
+    problem: "Many tumours use PD-L1 to hide from the immune system.", role: "Started from zero, streamed more than 10 hours of the research and presented the proposal.", result: "A grant-style proposal for colorectal cancer: a DNA aptamer against PD-L1, combined with CAR-M cells." },
+  { id: "labs", title: "Research internships and training", groups: ["research"], line: "Fermentation, bioinformatics and computational neuroscience.",
+    problem: "Learning how research is really done, in three very different places.", role: "Intern at CSIR-CFTRI and JSS AHER, student at Neuromatch Academy.", result: "20+ phytocompounds screened, 500+ targets organised, 128 hours of neuroscience." },
+  { id: "cell", groups: ["building"], line: "A science blog, videos and a forum, started by two students.",
+    problem: "We wanted to learn science by explaining it.", role: "Co-founder and writer, with Guru Darshan M J.", result: "More than 30 pieces of content that I helped make." },
+  { id: "recomp", groups: ["building"], thumb: ["recomp1", "recomp2"], line: "My own training app, built with AI tools.",
+    problem: "I wanted a better training app than the ones I had.", role: "Built it myself with AI tools.", result: "One app for workouts, weights, meals, sleep and progress. I use it myself.",
+    title: "Recomp HQ", when: "Ongoing", color: "#f0562b", organelle: "ATP synthase", cell: "The tiny motor that makes the cell's fuel, one turn at a time.",
+    body: ["Recomp HQ plans my workouts and tracks weights, meals, sleep and progress.", "The screens here show my own training, not made-up data."],
+    pics: [["recomp1", "A real training day"], ["recomp2", "My trophy room: 19 of 25 badges so far"]] }
+];
+/* Résumé: [when, what, detail, id of the page it opens] */
+window.RESUME = [
+  ["Experience", "#e8641b", [
+    ["2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
+    ["Dec 2026 to now", "Creator", "Lab to Market", "l2m"],
+    ["2022 to now", "Co-founder and writer", "The Cell Community", "cell"],
+    ["Nov 2024 to May 2025", "Intern, Microbial Fermentation Technology", "CSIR-CFTRI", "labs"],
+    ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER", "labs"],
+    ["During my B.E.", "Editorial Head, Institution's Innovation Council", "JSS Science and Technology University", "jss"]]],
+  ["Education", "#19a46f", [
+    ["2025 to 2027", "MSc Synthetic Biology", "TU Darmstadt", "tuda"],
+    ["2021 to 2025", "B.E. Biotechnology, distinction, 9.7 CGPA", "JSS Science and Technology University, Mysuru", "jss"],
+    ["Jul 2025", "Clinical Research Management programme", "JSS Hospital, Mysuru", "jss"],
+    ["2024", "Computational neuroscience, 128 hours", "Neuromatch Academy", "labs"]]],
+  ["Awards", "#c23fa0", [
+    ["2026", "2nd for Public Inspiration, 3rd for Translation Potential", "SensUs, Eindhoven", "tucan"],
+    ["Jul 2026", "2nd place, Start-up Summer School", "Futury", "futury"],
+    ["Two years running", "Deutschlandstipendium", "Sponsored by the Fritz and Margot Faudi Foundation", "tuda"],
+    ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
+  ["Skills", "#2b7fd9", [
+    ["Business", "Stakeholder interviews, business plans, market entry, market sizing, public affairs"],
+    ["Analysis", "Advanced Excel, Python with NumPy and Matplotlib, R"]]],
+  ["Publications", "#8a4fd3", [
+    ["2026", "Urban campus biodiversity and the SDGs", "Case study"],
+    ["2024", "Zinc oxide nanoparticles", "Mini-review"]]],
+  ["Languages", "#0f9a8f", [
+    ["I speak", "ಕನ್ನಡ (Kannada), English, हिन्दी (Hindi)"],
+    ["In progress", "Deutsch (German)"]]],
+  ["Beyond work", "#e8a200", [
+    ["Home", "Mysuru", "Where it all started", "home"],
+    ["Sport", "State-level tennis, now the gym and cycling", "And YouTube videos on the biology of getting stronger", "gym"]]]
+];

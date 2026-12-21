@@ -5,8 +5,7 @@ window.Cell = (() => {
   const RC = 100, NAME = "AMRUTHARUNBELAWADI", ROWS = [6, 4, 8];
   const small = matchMedia("(pointer:coarse)").matches || innerWidth < 700, still = matchMedia("(prefers-reduced-motion:reduce)").matches;
   let T, scene, cam, ren, hooks, G, H, F, camP, crowd = [], tubes = [], anim = [], ready = false;
-  const U = {}, st = { mode: "intro", t: 0, speed: 0, blend: 0, fold: 1, auto: null, near: -1, paused: false, on: true, atp: 1, dash: false, stain: 0, stainTo: 0, stuck: 0, pr: 1 };
-  const input = { x: 0, y: 0, go: false };
+  const U = {}, st = { mode: "intro", t: 0, speed: 0, blend: 0, fold: 1, auto: null, near: -1, paused: false, on: true, stain: 0, stainTo: 0, stuck: 0, pr: 1 };
   const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (r, dt) => 1 - Math.exp(-r * dt);
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + rnd() * (b - a);
   const onS = () => { const y = rnd() * 2 - 1, a = rnd() * 6.283, r = Math.sqrt(1 - y * y); return v3(Math.cos(a) * r, y, Math.sin(a) * r); };
@@ -118,14 +117,14 @@ window.Cell = (() => {
     [["Promoter", "#ff4b3e", -30, 12, 58], ["RBS", "#ffc928", -20, -8, 50], ["Gene", "#46d13a", 6, 16, 60], ["Terminator", "#3f7bff", 4, -8, 66]].forEach(([n, c, x, y, z], i) => { const m = add(new T.TorusGeometry(4, 1.1, 10, 20, .95), M(c, c), x, y, z); m.geometry.translate(-3.6, -1.7, 0); parts.push({ m, o: v3(x, y, z), n, i, held: false, done: false }); });
   }
 
-  /* ---------- the peptide you steer ---------- */
+  /* ---------- the peptide ---------- */
   function peptide() {
     G = scene; [...NAME].forEach((c, i) => { const col = KIND[AA[c][2]], m = add(new T.SphereGeometry(1, 26, 18), M(col, col, { own: "b" + i, far: 150 }));
       const cv = document.createElement("canvas"); cv.width = cv.height = 128; const x = cv.getContext("2d"); x.font = "800 104px 'Baloo Tamma 2', Arial Rounded MT Bold, sans-serif"; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = "#1d1435"; const b = x.measureText(c); x.fillText(c, 64, 64 + (b.actualBoundingBoxAscent - b.actualBoundingBoxDescent) / 2); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; const s = new T.Mesh(new T.PlaneGeometry(1.5, 1.5), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); s.renderOrder = 4; scene.add(s); beads.push({ m, s, c, r: 1, v: v3(), hot: 0 }); P.push(v3()); Q.push(v3()); });
     const g = new T.CylinderGeometry(.34, .34, 1, 10); for (let i = 0; i < 17; i++) bonds.push(add(g, M("#fff0c9", "#ffffff")));
   }
   function heroSpot(i, out) { // the name written large, in front of the intro camera
-    let r = 0, k = i; while (k >= ROWS[r]) k -= ROWS[r++]; const tall = cam.aspect < .85, h = Math.tan(cam.fov * Math.PI / 360) * 30, w = h * cam.aspect, gap = tall ? w * 2 * .92 / 8 : Math.min(w * 2 * .92 / 8, h * .47); const x0 = -gap * 3.5, y0 = tall ? h * .72 : h * .72;
+    let r = 0, k = i; while (k >= ROWS[r]) k -= ROWS[r++]; const tall = cam.aspect < .85, h = Math.tan(cam.fov * Math.PI / 360) * 30, w = h * cam.aspect, gap = tall ? w * 2 * .92 / 8 : Math.min(w * 2 * .92 / 8, h * .345); const x0 = -gap * 3.5, y0 = tall ? h * .68 : h * .63;
     out.copy(cam.position).addScaledVector(hero.r, x0 + k * gap).addScaledVector(hero.u, y0 - r * gap * 1.02 + (still ? 0 : Math.sin(st.t * 1.3 + i * .55) * gap * .06)).addScaledVector(hero.f, 30); return gap * .49;
   }
   const hero = {};
@@ -138,7 +137,7 @@ window.Cell = (() => {
   function steer(dt) {
     const drive = st.mode === "swim" && !st.paused; let want = null, pace = 0;
     if (drive && st.auto != null) {
-      if (input.go || input.x || input.y) st.auto = null; else {
+      {
         const s = SPOT[st.auto], d = s.at.clone().sub(H), L = d.length(), face = s.p.clone().sub(H).normalize();
         if (L < 2.5 || st.there) { st.there = true; want = face; pace = 0; if (F.dot(face) > .985) { st.auto = null; st.there = false; } }
         else { want = d.normalize(); pace = clamp(L * 1.5, 5, L > 50 ? 40 : 28); // go round the nucleus instead of through it
@@ -146,10 +145,6 @@ window.Cell = (() => {
           st.stuck += st.speed < 2 ? dt : -st.stuck; if (L < (st.best ?? 1e9) - .5) { st.best = L; st.late = 0; } else st.late = (st.late || 0) + dt; if (st.stuck > 3 || st.late > 7) { H.copy(s.at); for (const p of P) p.copy(H); st.stuck = st.late = 0; } }
       }
     }
-    if (drive && st.auto == null && (input.go || input.x || input.y)) {
-      const r = v3().crossVectors(F, cam.up).normalize(), u = v3().crossVectors(r, F); want = F.clone().addScaledVector(r, input.x * 1.15).addScaledVector(u, input.y * .95).normalize(); pace = 17;
-    }
-    const fast = st.dash && st.atp > .02 && want; if (fast) { pace *= 2.1; st.atp -= dt * .3; } else st.atp = Math.min(1, st.atp + dt * .03);
     if (want) { const k = ease(st.auto != null ? 3 : 2.3, dt); F.lerp(want, k); const y = clamp(F.y / F.length(), -.88, .88); F.y = 0; F.normalize().multiplyScalar(Math.sqrt(1 - y * y)); F.y = y; F.normalize(); }
     st.speed += (pace - st.speed) * ease(pace > st.speed ? 3.4 : 2, dt); H.addScaledVector(F, st.speed * dt);
     if (H.length() > RC - 5) H.setLength(RC - 5);
@@ -167,12 +162,16 @@ window.Cell = (() => {
     bonds.forEach((m, i) => { const a = beads[i].m.position, b = beads[i + 1].m.position, d = b.clone().sub(a), L = d.length(); m.visible = ![5, 9].includes(i) || e > .75 && fo < .3; m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(v3(0, 1, 0), d.multiplyScalar(1 / L)); const w = beads[i + 1].rad * .95; m.scale.set(w, L, w); });
   }
   function world(dt) {
-    const t = st.t, tail = P[6], q = new T.Quaternion(), one = v3(1, 1, 1), mx = new T.Matrix4(), play = st.mode === "swim" && !st.paused;
+    const t = st.t, q = new T.Quaternion(), one = v3(1, 1, 1), mx = new T.Matrix4(), play = st.mode === "swim" && !st.paused;
     for (const w of walkers) { w.u = (w.u + dt * 2.6 / w.L) % 1; const p = w.c.getPointAt(w.u), d = w.c.getTangentAt(w.u); w.w.position.copy(p); w.w.quaternion.setFromUnitVectors(v3(1, 0, 0), d); const ph = t * 3.2; [0, 1].forEach(k => { const a = ph + k * Math.PI, x = Math.cos(a) * 1.5, y = 2 + Math.max(0, Math.sin(a)) * 1.2; w.feet[k].position.set(x, y, k ? .5 : -.5); const m = w.legs[k], hip = v3(0, 4.6, 0), f = v3(x, y, k ? .5 : -.5), dd = hip.clone().sub(f); m.position.copy(f).addScaledVector(dd, .5); m.quaternion.setFromUnitVectors(v3(0, 1, 0), dd.normalize()); }); }
-    for (const a of atps) { if (a.back > 0) { a.back -= dt; if (a.back <= 0) a.m.visible = true; continue; } a.m.rotation.y += dt * 1.2; a.m.position.y = a.o.y + Math.sin(t + a.o.x) * .6; if (play && a.m.position.distanceTo(H) < 3) { a.m.visible = false; a.back = 25; st.atp = Math.min(1, st.atp + .34); blip(); } }
-    for (const l of ldopa) { if (l.held) { l.m.position.lerp(tail.clone().add(v3(0, 2, 0)), ease(7, dt)); const mouth = receptor.localToWorld(v3(0, 13, 0)); if (l.m.position.distanceTo(mouth) < 7.5 || H.distanceTo(mouth) < 6) { l.held = false; l.gone = 5; l.m.visible = false; quest.bind++; receptor.userData.open = 1; chord(); hooks.bind(quest.bind); } } else if (l.gone > 0) { l.gone -= dt; if (l.gone <= 0) { l.m.visible = true; l.m.position.copy(l.o); } } else { l.m.position.set(l.o.x + Math.sin(t * .4 + l.k) * 2, l.o.y + Math.cos(t * .5 + l.k * 2) * 2, l.o.z + Math.sin(t * .3 + l.k * 3) * 2); if (play && !ldopa.some(x => x.held) && l.m.position.distanceTo(H) < 3.6) { l.held = true; blip(); hooks.grab("levodopa"); } } l.m.rotation.x += dt * .5; l.m.rotation.y += dt * .7; }
-    for (const p of parts) { if (p.done) continue; if (p.held) { p.m.position.lerp(tail.clone().add(v3(0, 2.4, 0)), ease(7, dt)); if (H.distanceTo(ring.position) < 12) { p.done = true; p.held = false; p.m.visible = false; ring.userData.slots[p.i].visible = true; quest.built++; chord(); hooks.part(p.n, quest.built); } } else { p.m.position.y = p.o.y + Math.sin(t * .8 + p.i) * 1; if (play && p.m.position.distanceTo(H) < 5) { if (p.i === quest.built && !parts.some(x => x.held)) { p.held = true; blip(); hooks.grab(p.n); } else if (p.i !== quest.built && t - (p.said || -9) > 5) { p.said = t; hooks.wrong(parts[quest.built].n); } } } p.m.rotation.z += dt * .4; }
-    let moved = false; const sac = v3(60, 8, -16); for (const f of fibres) { if (!f.cut) { if (play && f.b.some(b => b.p.distanceTo(H) < 2.7)) { f.cut = true; quest.cut++; for (const b of f.b) b.v.copy(onS()).multiplyScalar(rr(3, 9)).addScaledVector(F, 6); tone(900, .2, .05, 220, "triangle"); hooks.cut(quest.cut, fibres.length); } continue; } if (f.rest) continue; moved = true; let live = false; for (const b of f.b) { const d = sac.clone().sub(b.p); const L = d.length(); if (L > 6) { b.v.addScaledVector(d, dt * 5 / L); live = true; } b.v.multiplyScalar(Math.exp(-(L > 6 ? .7 : 3) * dt)); b.p.addScaledVector(b.v, dt); fibres.im.setMatrixAt(b.i, mx.compose(b.p, q, one)); } if (!live) f.rest = true; } if (moved) fibres.im.instanceMatrix.needsUpdate = true;
+    for (const a of atps) { if (a.back > 0) { a.back -= dt; if (a.back <= 0) a.m.visible = true; continue; } a.m.rotation.y += dt * 1.2; a.m.position.y = a.o.y + Math.sin(t + a.o.x) * .6; }
+    const here = play && st.near >= 0 ? STOPS[st.near].id : ""; st.stay = here ? (st.stay || 0) + dt : 0; // experiments run by themselves at their stop
+    if (here === "tucan" && st.stay > 1.4 && !ldopa.some(l => l.fly || l.gone > 0)) { const mouth = receptor.localToWorld(v3(0, 13, 0)); const l = ldopa.filter(x => x.m.visible).sort((a, b) => a.m.position.distanceTo(mouth) - b.m.position.distanceTo(mouth))[0]; if (l) { l.fly = true; blip(); } }
+    for (const l of ldopa) { if (l.fly) { const mouth = receptor.localToWorld(v3(0, 13, 0)), d = mouth.sub(l.m.position), L = d.length(); l.m.position.addScaledVector(d, Math.min(1, dt * 13 / L)); if (L < 3) { l.fly = false; l.gone = 4; l.m.visible = false; quest.bind++; receptor.userData.open = 1; chord(); hooks.bind(quest.bind); } } else if (l.gone > 0) { l.gone -= dt; if (l.gone <= 0) { l.m.visible = true; l.m.position.copy(l.o); } } else l.m.position.set(l.o.x + Math.sin(t * .4 + l.k) * 2, l.o.y + Math.cos(t * .5 + l.k * 2) * 2, l.o.z + Math.sin(t * .3 + l.k * 3) * 2); l.m.rotation.x += dt * .5; l.m.rotation.y += dt * .7; }
+    if (here === "tuda" && st.stay > 1.2 && quest.built < 4 && !parts.some(p => p.fly)) { parts[quest.built].fly = true; blip(); }
+    for (const p of parts) { if (p.done) continue; if (p.fly) { const d = ring.position.clone().sub(p.m.position), L = d.length(); p.m.position.addScaledVector(d, Math.min(1, dt * 24 / L)); if (L < 9) { p.done = true; p.fly = false; p.m.visible = false; ring.userData.slots[p.i].visible = true; quest.built++; chord(); hooks.part(p.n, quest.built); } } else p.m.position.y = p.o.y + Math.sin(t * .8 + p.i); p.m.rotation.z += dt * .4; }
+    const snip = here === "futury" && st.stay > 1.2 + quest.cut * .9;
+    let moved = false; const sac = v3(60, 8, -16); for (const f of fibres) { if (!f.cut) { if (snip && f === fibres.find(x => !x.cut)) { f.cut = true; quest.cut++; for (const b of f.b) b.v.copy(onS()).multiplyScalar(rr(3, 9)).addScaledVector(F, 6); tone(900, .2, .05, 220, "triangle"); hooks.cut(quest.cut, fibres.length); } continue; } if (f.rest) continue; moved = true; let live = false; for (const b of f.b) { const d = sac.clone().sub(b.p); const L = d.length(); if (L > 6) { b.v.addScaledVector(d, dt * 5 / L); live = true; } b.v.multiplyScalar(Math.exp(-(L > 6 ? .7 : 3) * dt)); b.p.addScaledVector(b.v, dt); fibres.im.setMatrixAt(b.i, mx.compose(b.p, q, one)); } if (!live) f.rest = true; } if (moved) fibres.im.instanceMatrix.needsUpdate = true;
     if (play) { let n = -1; let m = 1; SPOT.forEach((s, i) => { const q = Math.min(H.distanceTo(s.at) / 10, H.distanceTo(s.p) / s.d); if (q < m) { m = q; n = i; } }); if (n >= 0 && st.auto != null && n !== st.auto) n = -1; if (n !== st.near) { st.near = n; if (n >= 0) tone(520, .3, .05); hooks.near(n); } }
   }
   function look(dt) {
@@ -194,5 +193,5 @@ window.Cell = (() => {
     H = v3(32, 9, 40); F = v3(-.62, -.1, -.78).normalize(); hero.p = v3(30, 14, 62); hero.f = (innerWidth > innerHeight ? v3(-.7, -.15, -.7) : v3(-.42, -.14, -.9)).normalize(); hero.r = v3().crossVectors(hero.f, v3(0, 1, 0)).normalize(); hero.u = v3().crossVectors(hero.r, hero.f); cam.position.copy(hero.p);
     build(); peptide(); for (const p of P) p.copy(H); size(); addEventListener("resize", size); for (const f of anim) f(0, 0); tick(.016); last = performance.now(); ready = true; requestAnimationFrame(loop);
   }
-  return { load, st, input, quest, goTo(i) { st.auto = i; st.near = -2; st.stuck = st.late = 0; st.best = 1e9; st.there = false; }, swim() { st.mode = "swim"; }, rest() { st.mode = "intro"; st.auto = null; }, stain(v) { st.stainTo = v ? 1 : 0; }, sound(v) { snd.on = v; blip(); }, spots: () => SPOT, beads, info: () => ({ H: H.toArray().map(x => +x.toFixed(1)), speed: +st.speed.toFixed(1), near: st.near, auto: st.auto, atp: +st.atp.toFixed(2), calls: ren.info.render.calls, tris: ren.info.render.triangles, pr: st.pr }), _dbg: () => ({ H, F, P, tick, parts, ldopa, fibres, ring, receptor, solids }) };
+  return { load, st, quest, goTo(i) { st.auto = i; st.near = -2; st.stuck = st.late = 0; st.best = 1e9; st.there = false; }, swim() { st.mode = "swim"; }, rest() { st.mode = "intro"; st.auto = null; }, stain(v) { st.stainTo = v ? 1 : 0; }, sound(v) { snd.on = v; blip(); }, spots: () => SPOT, beads, info: () => ({ H: H.toArray().map(x => +x.toFixed(1)), speed: +st.speed.toFixed(1), near: st.near, auto: st.auto, calls: ren.info.render.calls, tris: ren.info.render.triangles, pr: st.pr }), _dbg: () => ({ H, F, P, tick, parts, ldopa, fibres, ring, receptor, solids }) };
 })();
