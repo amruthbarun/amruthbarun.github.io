@@ -111,4 +111,9 @@ h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;margin:0;letter-spac
 #card{left:14px;bottom:auto;top:128px;width:calc(100vw - 28px);padding:16px 18px;gap:6px}#card h2{font-size:27px}#cPics{--h:88px}#card.tries #cCell{display:none}#card p{font-size:15.5px;line-height:1.4}#sig{width:190px;left:50%;right:auto;translate:-50% 0;bottom:122px}#nextStop{width:calc(100vw - 40px);max-width:360px;bottom:calc(24px + env(safe-area-inset-bottom))}}
 #pBody header h2{font-size:clamp(38px,5vw,64px)}@media(max-width:820px){#toast{top:auto;bottom:122px}}
 @media(max-height:720px) and (min-width:821px){.say{gap:8px}.say h1{font-size:34px}.say p{font-size:16px}}
+/* how it went, limits, own page */
+.how h3{font-size:28px}.how ol{list-style:none;counter-reset:n;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}.how li{counter-increment:n;border-top:4px solid var(--c);padding-top:12px}.how li b{display:block;font:800 22px/1.1 var(--d);margin-bottom:6px}.how li b::before{content:counter(n) ". "}
+.lim{border:3px solid var(--ink);border-radius:22px 28px 20px 26px;padding:16px 20px}.lim b{display:block;font:800 22px/1.1 var(--d);margin-bottom:4px}.own{color:var(--ink);font-weight:600;justify-self:start;text-underline-offset:4px}.dl{margin-bottom:26px}
+.solo{max-width:1060px;margin:0 auto}#pBody h1{font:800 clamp(38px,5vw,64px)/1 var(--d);margin:0;text-wrap:balance}.page{background:var(--milk);color:var(--ink)}#pBody>.btn.next{background:var(--ink);color:var(--milk);text-decoration:none}
+@media(max-width:820px){.how ol{grid-template-columns:minmax(0,1fr)}.page #pBody{padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
