@@ -48,7 +48,7 @@ window.STOPS = [
   { id: "tucan", organelle: "Receptor", color: "#e8641b", title: "TUcanSense", when: "SensUs, Eindhoven, 2026", from: 2026.15, to: 2026.7, lane: 2,
     cell: "Catches one kind of molecule and turns it into a signal. It is the cell's own biosensor.",
     body: ["Our TU Darmstadt student team built a sensor chip for levodopa, the main Parkinson's medicine, and designed a wearable patch around it. I led public affairs and social media, and worked on the molecular recognition side, the business plan and the documentation.",
-      "We ran 36 interviews with patients, neurologists, therapists and families. 86% of the neurologists lacked objective patient data between visits, and that became the centre of our pitch.",
+      "We ran 36 interviews with patients, neurologists, therapists and families. 6 of the 7 neurologists we interviewed lacked objective patient data between visits, and that became the centre of our pitch.",
       "At the Night of Science in Frankfurt we spent over 12 hours explaining it to more than 1,000 visitors. Many of them knew Parkinson's from their own families.",
       "The team came home with 2nd place for Public Inspiration and 3rd for Translation Potential."],
     pics: [["sens3", "On stage at SensUs 2026. Photo: Epix Visuals, Levi Baruch"], ["sens2", "The team in Eindhoven"], ["sens1", "At TU/e in Eindhoven"], ["night", "On stage at the Night of Science, Frankfurt"], ["lab", "In the lab, one month before the competition"], ["team", "The team at the start, in Darmstadt"]],
@@ -85,37 +85,56 @@ window.AA = { A: ["alanine", "GCU", "oily"], M: ["methionine, the start signal",
 window.KIND = { oily: "#ffb01f", plus: "#3f7bff", minus: "#ff4b3e", polar: "#22b573", rare: "#ff5fb0" };
 
 /* Portfolio, in the order shown. groups: business, research, building. A project can be in two.
-   Everything else on its page comes from the stop with the same id above. */
+   Everything else on its page comes from the stop with the same id above. steps = how it went, limits = what it doesn't show.
+   slug = the name of its own page, work/<slug>.html. After changing any text, run build.py. */
 window.PROJECTS = [
-  { id: "tucan", groups: ["business", "research"], thumb: "sens3", line: "A levodopa sensor for people with Parkinson's, built around 36 interviews.",
-    problem: "86% of the neurologists we interviewed had no objective patient data between visits.", role: "Led public affairs and social media. Also worked on molecular recognition, the business plan and documentation.", result: "2nd place for Public Inspiration and 3rd for Translation Potential at SensUs 2026." },
-  { id: "futury", title: "texscAvengers at Futury", groups: ["business"], thumb: "futury", line: "Enzymes that turn mixed textile waste into useful feedstocks. 2nd place.",
-    problem: "Clothes made of mixed fibres are hard to take apart and use again.", role: "Part of the texscAvengers team, in a four-day summer school with 23 early-career scientists.", result: "2nd place, and a spot in Futury's Lab2Market programme." },
-  { id: "l2m", groups: ["business", "building"], line: "My channel on how discoveries become products.",
+  { id: "tucan", slug: "tucansense", groups: ["business", "research"], thumb: "sens3", line: "A levodopa sensor for people with Parkinson's, built around 36 interviews.",
+    problem: "Levodopa is the main Parkinson's medicine, but neurologists can't see how its level changes between visits.", role: "Molecular recognition, concept design, documentation and outreach. I led our public affairs and social media, helped run the interviews and contributed to the business plan.", result: "2nd place for Public Inspiration and 3rd for Translation Potential at SensUs 2026.",
+    body: ["Our TU Darmstadt student team built a sensor chip for levodopa and designed a wearable patch around it, for the SensUs competition in Eindhoven.",
+      "At the Night of Science in Frankfurt we spent over 12 hours explaining it to more than 1,000 visitors. Many of them knew Parkinson's from their own families."],
+    steps: [["We asked before we built", "One-on-one interviews, Parkinson's self-help groups and online questionnaires in German and English: 16 patients, 11 neurologists, 5 therapists and 4 family members."],
+      ["We found the gap", "Of the 7 neurologists we interviewed, 6 (86%) said they lack objective data on their patients between visits. The other 4 answered the questionnaire. This became the centre of our pitch."],
+      ["We chose where to start", "The team compared patient groups by size, need, urgency and ability to pay, and picked specialised Parkinson's clinics as the first market."]],
+    limits: "Seven neurologists is a small sample. It points to a problem, it doesn't measure it. The sensor is a student prototype, and the clinical study is designed but not done." },
+  { id: "futury", slug: "texscavengers", title: "texscAvengers at Futury", groups: ["business"], thumb: "futury", line: "Enzymes that turn mixed textile waste into useful feedstocks. 2nd place.",
+    problem: "Fast fashion leaves mountains of waste, and clothes made of mixed fibres are hard to take apart and use again.", role: "One of the texscAvengers team. We developed and pitched the concept together.", result: "2nd of five teams at Pitch Day, and a spot in Futury's Lab2Market programme.",
+    body: ["texscAvengers uses heat-stable enzymes to break mixed textile waste into feedstocks for medicines, cosmetics and supplements.",
+      "I was one of 23 early-career scientists at the summer school, from life sciences, engineering and computer science."],
+    steps: [["Two days of listening", "A symposium at TU Darmstadt with researchers, founders and investors, on synthetic biology and on starting companies."],
+      ["From science to a business", "In a mixed team, with coach Bartosz Kajdas, we worked out the customer problem, what we would offer and where the market is."],
+      ["Pitch Day in Frankfurt", "We pitched to a jury from TU Darmstadt, EPD Consulting, Futury and the investor HTGF."]],
+    limits: "This is a business concept made in four days, not a tested process." },
+  { id: "l2m", slug: "lab-to-market", groups: ["business", "building"], line: "My channel on how discoveries become products.",
     problem: "Discoveries make the news. How they become products mostly doesn't.", role: "Founder. I run the channel.", result: "Started in December 2026, with a source for every claim." },
-  { id: "hack", groups: ["business", "research"], thumb: "hack", line: "Breaking down a toxic pollutant with fungal enzymes. Community Impact Award.",
+  { id: "cftri", slug: "csir-cftri", groups: ["research"], line: "Screening plant compounds at a national food research institute.",
+    problem: "Plants make thousands of compounds. To find the useful ones, someone has to test them.", role: "Project intern in the Microbial Fermentation Technology department. I screened the compounds, analysed the results and presented them.", result: "More than 20 phytocompounds screened for biological activity.",
+    title: "CSIR-CFTRI internship", when: "Mysuru, November 2024 to May 2025", color: "#2b7fd9", organelle: "Ribosome", cell: "Reads instructions and builds the actual product, one piece at a time.",
+    body: ["CSIR-CFTRI is India's Central Food Technological Research Institute, in my home city. I spent seven months there at the end of my bachelor's."],
+    steps: [["Screen", "Tested more than 20 plant compounds for biological activity."], ["Analyse", "Kept and compared the results in structured Excel workflows."], ["Present", "Took the findings to the team's regular discussions."]] },
+  { id: "hack", slug: "bversity-biohackathon", groups: ["business", "research"], thumb: "hack", line: "Breaking down a toxic pollutant with fungal enzymes. Community Impact Award.",
     problem: "Phenol from industry is toxic in water, even at low levels.", role: "Worked on predicting the enzymes and pitched it, with Guru Darshan and Mayur.", result: "Community Impact Award, with 65 other teams from across India." },
-  { id: "immuno", title: "PD-L1 immunotherapy proposal", groups: ["research"], thumb: "immuno", line: "A cancer immunotherapy proposal, researched live on YouTube.",
-    problem: "Many tumours use PD-L1 to hide from the immune system.", role: "Started from zero, streamed more than 10 hours of the research and presented the proposal.", result: "A grant-style proposal for colorectal cancer: a DNA aptamer against PD-L1, combined with CAR-M cells." },
-  { id: "labs", title: "Research internships and training", groups: ["research"], line: "Fermentation, bioinformatics and computational neuroscience.",
-    problem: "Learning how research is really done, in three very different places.", role: "Intern at CSIR-CFTRI and JSS AHER, student at Neuromatch Academy.", result: "20+ phytocompounds screened, 500+ targets organised, 128 hours of neuroscience." },
-  { id: "cell", groups: ["building"], line: "A science blog, videos and a forum, started by two students.",
+  { id: "immuno", slug: "pd-l1-immunotherapy", title: "PD-L1 immunotherapy proposal", groups: ["research"], thumb: "immuno", line: "A cancer immunotherapy proposal, researched live on YouTube.",
+    problem: "Many tumours use PD-L1 to hide from the immune system.", role: "Started from zero, streamed more than 10 hours of the research and presented the proposal.", result: "A grant-style proposal for colorectal cancer: a DNA aptamer against PD-L1, combined with CAR-M cells.",
+    limits: "This was desk research. Nothing was tested in the lab." },
+  { id: "cell", slug: "the-cell-community", groups: ["building"], line: "A science blog, videos and a forum, started by two students.",
     problem: "We wanted to learn science by explaining it.", role: "Co-founder and writer, with Guru Darshan M J.", result: "More than 30 pieces of content that I helped make." },
-  { id: "recomp", groups: ["building"], thumb: ["recomp1", "recomp2"], line: "My own training app, built with AI tools.",
+  { id: "recomp", slug: "recomp-hq", groups: ["building"], thumb: ["recomp1", "recomp2"], line: "My own training app, built with AI tools.",
     problem: "I wanted a better training app than the ones I had.", role: "Built it myself with AI tools.", result: "One app for workouts, weights, meals, sleep and progress. I use it myself.",
     title: "Recomp HQ", when: "Ongoing", color: "#f0562b", organelle: "ATP synthase", cell: "The tiny motor that makes the cell's fuel, one turn at a time.",
     body: ["Recomp HQ plans my workouts and tracks weights, meals, sleep and progress.", "The screens here show my own training, not made-up data."],
     pics: [["recomp1", "A real training day"], ["recomp2", "My trophy room: 19 of 25 badges so far"]] }
 ];
+/* pages that are not projects but have their own address: work/<slug>.html */
+window.SLUGS = { home: "mysuru", jss: "be-biotechnology", labs: "internships", tuda: "msc-synthetic-biology", gym: "beyond-work" };
 /* Résumé: [when, what, detail, id of the page it opens] */
 window.RESUME = [
   ["Experience", "#e8641b", [
-    ["2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
+    ["Feb to Sep 2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
     ["Dec 2026 to now", "Founder", "Lab to Market", "l2m"],
     ["2022 to now", "Co-founder and writer", "The Cell Community", "cell"],
-    ["Nov 2024 to May 2025", "Intern, Microbial Fermentation Technology", "CSIR-CFTRI", "labs"],
-    ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER", "labs"],
-    ["During my B.E.", "Editorial Head, Institution's Innovation Council", "JSS Science and Technology University", "jss"]]],
+    ["Nov 2024 to May 2025", "Intern, Microbial Fermentation Technology", "CSIR-CFTRI, Mysuru", "cftri"],
+    ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER, Mysuru", "labs"],
+    ["2024 to 2025", "Editorial Head, Institution's Innovation Council", "JSS Science and Technology University", "jss"]]],
   ["Education", "#19a46f", [
     ["2025 to 2027", "MSc Synthetic Biology", "TU Darmstadt", "tuda"],
     ["2021 to 2025", "B.E. Biotechnology, distinction, 9.7 CGPA", "JSS Science and Technology University, Mysuru", "jss"],
@@ -128,13 +147,14 @@ window.RESUME = [
     ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
   ["Skills", "#2b7fd9", [
     ["Business", "Stakeholder interviews, business plans, market entry, market sizing, public affairs"],
-    ["Analysis", "Advanced Excel, Python with NumPy and Matplotlib, R"]]],
+    ["Analysis", "Advanced Excel. Python (NumPy, Matplotlib) and R at an intermediate level"]]],
   ["Publications", "#8a4fd3", [
-    ["2026", "Urban campus biodiversity and the SDGs", "Case study"],
-    ["2024", "Zinc oxide nanoparticles", "Mini-review"]]],
+    ["2026", "Urban University Campus Biodiversity as a Catalyst for SDGs", "A case study from southern India"],
+    ["2024", "Properties and Applications of Zinc Oxide Nanoparticles", "A mini-review"]]],
   ["Languages", "#0f9a8f", [
-    ["I speak", "ಕನ್ನಡ (Kannada), English, हिन्दी (Hindi)"],
-    ["In progress", "Deutsch (German)"]]],
+    ["Native", "ಕನ್ನಡ (Kannada)"],
+    ["Fluent", "English, हिन्दी (Hindi)"],
+    ["Elementary", "Deutsch (German), still learning"]]],
   ["Beyond work", "#e8a200", [
     ["Home", "Mysuru", "Where it all started", "home"],
     ["Sport", "State-level tennis, now the gym and cycling", "And YouTube videos on the biology of getting stronger", "gym"]]]
