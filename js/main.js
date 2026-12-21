@@ -31,8 +31,8 @@
     const s = STOPS[i]; if (s.id === "tucan") $("hint").classList.add("off"); $("cOrg").textContent = s.organelle; $("cTitle").textContent = s.title; $("cCell").textContent = s.cell; $("cTry").textContent = s.try || ""; $("cTry").hidden = !s.try; $("card").style.setProperty("--c", s.color);
     if (!seen.has(s.id)) { seen.add(s.id); store.set({ seen: [...seen] }); progress(); if (seen.size === N) setTimeout(() => { toast("You've seen the whole cell. Lights off, fluorescence on.", 6500); stain(true); }, 1500); }
   }
-  function open(i) { const s = STOPS[i], p = $("panel"); W.st.paused = true; halt(); p.style.setProperty("--c", s.color); $("pBody").innerHTML = `<header><small>${s.when}</small><h2 id="pTitle">${s.title}</h2></header><p class="bio"><b>${s.organelle}</b>${s.cell}</p>${gfx(s)}<div class="txt">${s.body.map(b => `<p>${b}</p>`).join("")}${links(s)}</div>${cards(s)}${pics(s)}<button class="btn next">Swim to the next chapter</button>`; $("pBody").querySelector(".next").onclick = () => { p.close(); go((i + 1) % N); }; p.showModal(); p.scrollTop = 0; }
-  $("panel").addEventListener("close", () => W.st.paused = false); $("pClose").onclick = () => $("panel").close(); $("panel").onclick = e => { if (e.target === $("panel")) $("panel").close(); };
+  function open(i) { const s = STOPS[i], p = $("panel"); W.st.paused = true; halt(); p.style.setProperty("--c", s.color); $("pBody").innerHTML = `<header><small>${s.when}</small><h2 id="pTitle">${s.title}</h2></header><p class="bio"><b>${s.organelle}</b>${s.cell}</p>${gfx(s)}<div class="txt">${s.body.map(b => `<p>${b}</p>`).join("")}${links(s)}</div>${cards(s)}${pics(s)}<button class="btn next">Swim to the next chapter</button>`; $("pBody").querySelector(".next").onclick = () => { p.close(); go((i + 1) % N); }; p.showModal(); p.scrollTop = 0; if (coarse) W.st.on = false; /* a phone rests the 3D while you read */ }
+  $("panel").addEventListener("close", () => { W.st.paused = false; W.st.on = !B.classList.contains("read"); }); $("pClose").onclick = () => $("panel").close(); $("panel").onclick = e => { if (e.target === $("panel")) $("panel").close(); };
   $("cOpen").onclick = () => near >= 0 && open(near); $("cNext").onclick = () => near >= 0 && go((near + 1) % N);
 
   /* steering: hold anywhere to swim there, or use the keys */
@@ -42,9 +42,9 @@
   addEventListener("keyup", e => { const k = map[e.code] || (e.code === "Space" ? "sp" : 0); if (k) { keys.delete(k); apply(); } }); addEventListener("blur", halt);
   const aim = e => { const k = Math.min(innerWidth, innerHeight) / 2; W.input.x = Math.max(-1, Math.min(1, (e.clientX - innerWidth / 2) / k)); W.input.y = Math.max(-1, Math.min(1, (innerHeight * .47 - e.clientY) / k)); W.input.go = true; };
   const cv = $("gl"); cv.addEventListener("pointerdown", e => { if (!B.classList.contains("swim")) return; ptr = true; cv.setPointerCapture(e.pointerId); aim(e); }); cv.addEventListener("pointermove", e => { if (ptr) aim(e); hover(e); }); for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { ptr = false; apply(); });
-  /* a held finger steers: no text selection, no callout, no scrolling underneath */
+  /* a held finger steers: no text selection, no callout, no scrolling underneath. Only the cell itself blocks touch, so an open chapter always scrolls */
   const free = e => !B.classList.contains("read") && !(e.target.closest && e.target.closest("dialog"));
-  for (const t of ["selectstart", "contextmenu", "touchmove"]) document.addEventListener(t, e => { if (free(e) && e.cancelable) e.preventDefault(); }, { passive: false });
+  for (const t of ["selectstart", "contextmenu"]) document.addEventListener(t, e => { if (free(e) && e.cancelable) e.preventDefault(); });
   cv.addEventListener("touchstart", e => { if (B.classList.contains("swim") && e.cancelable) e.preventDefault(); }, { passive: false });
   let told = 0, dry = 0; const db = $("dash"); db.addEventListener("pointerdown", () => { W.st.dashBtn = true; apply(); if (!told) { told = 1; toast("Boost burns ATP, the cell's fuel. Swim into the yellow molecules to refill.", 5500); } }); for (const t of ["pointerup", "pointerleave", "pointercancel"]) db.addEventListener(t, () => { W.st.dashBtn = false; apply(); });
   function stain(v) { const on = v ?? $("stain").getAttribute("aria-pressed") !== "true"; $("stain").setAttribute("aria-pressed", on); B.classList.toggle("dark", on); W.stain(on); }
