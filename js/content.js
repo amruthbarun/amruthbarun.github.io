@@ -92,7 +92,7 @@ window.PROJECTS = [
   { id: "futury", title: "texscAvengers at Futury", groups: ["business"], thumb: "futury", line: "Enzymes that turn mixed textile waste into useful feedstocks. 2nd place.",
     problem: "Clothes made of mixed fibres are hard to take apart and use again.", role: "Part of the texscAvengers team, in a four-day summer school with 23 early-career scientists.", result: "2nd place, and a spot in Futury's Lab2Market programme." },
   { id: "l2m", groups: ["business", "building"], line: "My channel on how discoveries become products.",
-    problem: "Discoveries make the news. How they become products mostly doesn't.", role: "I run the channel.", result: "Started in December 2026, with a source for every claim." },
+    problem: "Discoveries make the news. How they become products mostly doesn't.", role: "Founder. I run the channel.", result: "Started in December 2026, with a source for every claim." },
   { id: "hack", groups: ["business", "research"], thumb: "hack", line: "Breaking down a toxic pollutant with fungal enzymes. Community Impact Award.",
     problem: "Phenol from industry is toxic in water, even at low levels.", role: "Worked on predicting the enzymes and pitched it, with Guru Darshan and Mayur.", result: "Community Impact Award, with 65 other teams from across India." },
   { id: "immuno", title: "PD-L1 immunotherapy proposal", groups: ["research"], thumb: "immuno", line: "A cancer immunotherapy proposal, researched live on YouTube.",
@@ -111,7 +111,7 @@ window.PROJECTS = [
 window.RESUME = [
   ["Experience", "#e8641b", [
     ["2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
-    ["Dec 2026 to now", "Creator", "Lab to Market", "l2m"],
+    ["Dec 2026 to now", "Founder", "Lab to Market", "l2m"],
     ["2022 to now", "Co-founder and writer", "The Cell Community", "cell"],
     ["Nov 2024 to May 2025", "Intern, Microbial Fermentation Technology", "CSIR-CFTRI", "labs"],
     ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER", "labs"],

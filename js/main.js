@@ -26,14 +26,21 @@
   $("labels").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
   const label = $("nextStop").firstElementChild, sub = $("nextStop").lastElementChild; let travelling = null, glow = false;
   function button() { const going = W.st.auto != null; if (going === travelling) return; travelling = going; const at = going ? W.st.auto : near, end = !going && at === N - 1; $("nextStop").disabled = going; $("nextStop").classList.toggle("going", going); label.textContent = going ? "On the way" : end ? "Contact me" : "Next stop"; sub.textContent = going ? STOPS[at].title : end ? "That was the whole journey" : STOPS[(at + 1) % N].title; }
-  function go(i) { if (glow) { glow = false; stain(false); } last = i; $("card").hidden = true; W.goTo(i); travelling = null; button(); }
+  function go(i) { if (glow) { glow = false; stain(false); } last = i; W.goTo(i); fill(i, true); travelling = null; button(); }
   let last = 0; const next = () => { if (W.st.auto != null) return; if (last === N - 1) { show("site"); return jump("contact"); } go(last + 1); };
   $("nextStop").onclick = next;
 
+  /* the card shows a stop's photos (or its drawing) while the name is still on its way there; the text and the button follow on arrival */
+  const shots = s => (s.pics || []).slice(0, 3).map(p => p[0]).concat((s.cards || []).slice(0, 3).map(c => c[0])), src = n => `img/${n === "gym" ? "gymstill" : n}.jpg`;
+  function fill(i, going) {
+    const s = STOPS[i], n = shots(s), c = $("card"); if (c.dataset.id !== s.id) { c.hidden = true; void c.offsetWidth; c.dataset.id = s.id; $("cOrg").textContent = s.organelle; $("cTitle").textContent = s.title; $("cCell").textContent = s.cell; c.style.setProperty("--c", s.color); $("cPics").className = n.length ? "" : "drawn"; $("cPics").innerHTML = n.length ? n.map(k => { const [w, h] = SIZE[k] || [3, 2]; return `<img src="${src(k)}" alt="" width="${w}" height="${h}" style="--r:${(w / h).toFixed(3)}">`; }).join("") : GFX[s.id](); }
+    $("cTry").textContent = done[s.id] || s.try || ""; $("cTry").hidden = going || !s.try; $("cCell").hidden = $("cOpen").hidden = going; $("cPics").disabled = going; c.classList.toggle("tries", !!s.try); c.hidden = false;
+    const nx = STOPS[i + 1]; if (nx) shots(nx).forEach(k => { new Image().src = src(k); });
+  }
   const done = {}, outcome = (id, t) => { done[id] = t; if (near >= 0 && STOPS[near].id === id) $("cTry").textContent = t; }; // what the experiment at a stop showed
   function onNear(i) {
-    near = i; [...$("chain").children].forEach((b, k) => b.classList.toggle("here", k === i)); $("card").hidden = i < 0; $("sig").hidden = !(i >= 0 && STOPS[i].id === "tucan"); if (i < 0) return;
-    last = i; travelling = null; button(); const s = STOPS[i]; $("cOrg").textContent = s.organelle; $("cTitle").textContent = s.title; $("cCell").textContent = s.cell; $("cTry").textContent = done[s.id] || s.try || ""; $("cTry").hidden = !s.try; $("card").style.setProperty("--c", s.color);
+    near = i; [...$("chain").children].forEach((b, k) => b.classList.toggle("here", k === i)); if (i < 0 && W.st.auto == null) $("card").hidden = true; $("sig").hidden = !(i >= 0 && STOPS[i].id === "tucan"); if (i < 0) return;
+    last = i; travelling = null; button(); const s = STOPS[i]; fill(i, false);
     if (!seen.has(s.id)) { seen.add(s.id); store.set({ ...store.get(), seen: [...seen] }); progress(); }
   }
   /* one page per project or chapter. It has its own address, so it can be shared and the Back button closes it */
@@ -49,7 +56,7 @@
   const shut = () => { if ($("panel").open) $("panel").close(); };
   $("panel").addEventListener("close", () => { W.st.paused = false; awake(); let back = false; try { back = history.state && history.state.page; } catch (e) { } if (!PAGE(location.hash.slice(1))) return; if (back && !swimming()) history.back(); else { try { history.replaceState(null, "", swimming() ? "#journey" : "#portfolio"); } catch (e) { } } });
   $("pClose").onclick = shut; $("panel").onclick = e => { if (e.target === $("panel")) shut(); };
-  $("cOpen").onclick = () => near >= 0 && open(STOPS[near].id);
+  $("cOpen").onclick = $("cPics").onclick = () => near >= 0 && open(STOPS[near].id);
 
   /* the 3D only runs when it can be seen */
   let heroSeen = true; function awake() { W.st.on = swimming() ? !(coarse && $("panel").open) : heroSeen && !$("panel").open; if (!heroSeen) $("aa").textContent = ""; }
@@ -125,6 +132,10 @@
   function pick(g) { const all = [...$("grid").children], on = all.filter(a => g === "all" || a.dataset.g.split(" ").includes(g)), sp = SPAN[on.length] || []; all.forEach(a => a.hidden = !on.includes(a)); on.forEach((a, i) => { a.style.setProperty("--span", sp[i] || 2); a.classList.toggle("lead", sp[i] === 6); }); document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === g)); return on.length; }
   pick("all"); document.querySelector(".pick").onclick = e => { const b = e.target.closest("[data-pick]"); if (b) $("count").textContent = pick(b.dataset.pick) + " projects shown"; };
   new IntersectionObserver(x => { heroSeen = x[x.length - 1].isIntersecting; awake(); }).observe($("topS"));
+
+  /* the menu marks the section on screen; at the bottom of the page that is Contact */
+  const menu = ["portfolio", "resume", "timeline", "contact"].map(id => $(id + "S")), mark = () => { if (swimming()) return; const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4; let on = ""; for (const e of menu) if (e.getBoundingClientRect().top < innerHeight * .45) on = e.id.slice(0, -1); if (end && scrollY > 0) on = "contact"; if (on === "timeline") on = "resume"; document.querySelectorAll("#bar nav a").forEach(a => a.hash === "#" + on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); };
+  addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
 
   route(); if (location.hash === "#journey" || location.hash === "#swim") waiting = true;
   const jr = document.querySelectorAll(".jr"); W.load($("gl"), hooks).then(() => { ready = true; B.classList.add("ready"); awake(); if (waiting) show("swim"); }).catch(e => { failed = true; console.warn("3D could not start:", e); B.classList.add("no3d"); jr.forEach(a => a.hidden = true); });
