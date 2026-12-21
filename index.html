@@ -2,51 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Amruth in a cell</title>
-<meta name="claude:search" content="Personal portfolio of Amruth Arun Belawadi set inside a living cell. Steer a peptide that spells the name through a painted 3D cell, where each organelle is a chapter with photos and links, and do small experiments on the way. Includes a quick Read page with a gel timeline that develops as you scroll. Also: interactive biology CV, cell explorer game.">
-<meta name="description" content="Amruth Arun Belawadi studies synthetic biology at TU Darmstadt and works on the business side of life science. Swim through a living cell to see how.">
+<title>Amruth Arun Belawadi</title>
+<meta name="claude:search" content="Portfolio and resume of Amruth Arun Belawadi, synthetic biology student working on the business side of life science. Projects filtered by business, research and building, a resume by category with a gel timeline, and a one-button journey through a 3D living cell.">
+<meta name="description" content="Amruth Arun Belawadi works where life science meets business. Projects, résumé and a journey through a living cell.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amruthbarun.github.io/">
 <meta property="og:image" content="https://amruthbarun.github.io/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://amruthbarun.github.io/">
-<meta property="og:title" content="Amruth in a cell">
-<meta property="og:description" content="My name spells a peptide. Steer it through a living cell, where every organelle is a chapter of my life.">
+<meta property="og:title" content="Amruth Arun Belawadi">
+<meta property="og:description" content="Life science meets business: my projects, my résumé, and a journey through a living cell.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236fd3c8'/%3E%3Ccircle cx='13' cy='17' r='7' fill='%238a4fd3'/%3E%3Ccircle cx='24' cy='12' r='3' fill='%23f0562b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@800&family=Figtree:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=20">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 </head>
-<body class="intro">
+<body class="site">
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="labels" aria-hidden="true"></div>
 
-<section id="hero">
-  <h1><span class="vh">Amruth Arun Belawadi. </span>My name spells a peptide.</h1>
-  <p>Every letter in it stands for an amino acid. Steer it through a living cell, where each organelle is a chapter of my life in biology and business.</p>
-  <div class="row"><button id="go" class="btn hot" disabled>Growing the cell</button><button id="toRead" class="btn">Read it instead</button></div>
-</section>
+<header id="bar"><a href="#top" class="name">Amruth Arun Belawadi</a><nav aria-label="Main"><a href="#portfolio">Portfolio</a><a href="#resume">Résumé</a><a href="#journey" class="jr">Journey</a><a href="#contact">Contact</a></nav></header>
+<main id="site"></main>
 <p id="aa" role="status"></p>
 
 <div id="hud">
-  <nav id="chain" aria-label="Chapters"></nav>
+  <nav id="chain" aria-label="Stops"></nav>
   <div id="tools"><button id="stain" class="btn" aria-pressed="false">Fluorescence</button><button id="snd" class="btn" aria-pressed="false">Sound</button><button id="read2" class="btn">Read</button></div>
-  <div id="atp"><i></i><span>ATP fuel</span></div>
   <canvas id="sig" width="520" height="150" hidden></canvas>
-  <p id="hint"></p>
-  <button id="dash" class="btn hot">Boost<small>hold</small></button>
-  <article id="card" hidden><small id="cOrg"></small><h2 id="cTitle"></h2><p id="cCell"></p><p id="cTry"></p><div class="row"><button id="cOpen" class="btn hot">Open</button><button id="cNext" class="btn">Next chapter</button></div></article>
+  <article id="card" hidden><small id="cOrg"></small><h2 id="cTitle"></h2><p id="cCell"></p><p id="cTry"></p><button id="cOpen" class="btn">Open this chapter</button></article>
+  <button id="nextStop" class="btn hot"><b>Next stop</b><small></small></button>
   <div id="toast" role="status"></div>
 </div>
 
 <dialog id="panel" aria-labelledby="pTitle"><button id="pClose" class="btn">Close</button><div id="pBody"></div></dialog>
 <dialog id="full" aria-labelledby="fullCap"><img id="fullImg" alt=""><p id="fullCap"></p></dialog>
-<main id="read" hidden></main>
 <noscript><p style="padding:24px">This site needs JavaScript. My profile is at linkedin.com/in/amrutharunbelawadi.</p></noscript>
-<script src="js/content.js?v=11"></script>
-<script src="js/graphics.js?v=11"></script>
-<script src="js/cell.js?v=11"></script>
-<script src="js/main.js?v=11"></script>
+<script src="js/content.js?v=20"></script>
+<script src="js/graphics.js?v=20"></script>
+<script src="js/cell.js?v=20"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>
