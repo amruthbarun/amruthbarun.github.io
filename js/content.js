@@ -35,6 +35,7 @@ window.STOPS = [
   { id: "tuda", organelle: "Plasmid", color: "#19a46f", title: "MSc Synthetic Biology", when: "TU Darmstadt, 2025 to 2027", from: 2025.8, to: 2027.7, lane: 0,
     cell: "A small ring of DNA you can rewrite. It is where synthetic biology begins.",
     body: ["I moved to Germany in October 2025 to learn how to engineer living systems. The master's thesis comes next, in 2027.",
+      "This winter I also work as a student assistant in the Department of Biology, mentoring new master's students in Molecular and Cell Biology.",
       "Deutschlandstipendium x2: I've been awarded the scholarship twice, sponsored by the Fritz and Margot Faudi Foundation."],
     pics: [["stipend", "At the scholarship evening in Darmstadt"]],
     links: [["Scholarship post", LI("7427486127697063937")]],
@@ -138,6 +139,7 @@ window.RESUME = [
   ["Experience", "#e8641b", [
     ["Feb to Sep 2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
     ["Dec 2026 to now", "Founder", "Lab to Market", "l2m"],
+    ["Oct 2026 to Mar 2027", "Student assistant, mentoring new master's students", "Department of Biology, TU Darmstadt", "tuda"],
     ["2022 to now", "Co-founder and writer", "The Cell Community", "cell"],
     ["Nov 2024 to May 2025", "Intern and bachelor's thesis, Microbial Fermentation Technology", "CSIR-CFTRI, Mysuru", "cftri"],
     ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER, Mysuru", "labs"],
@@ -159,6 +161,7 @@ window.RESUME = [
     ["Preparation", "I learn a topic properly before I present it", "Including the questions people are likely to ask"],
     ["Independence", "I took my bachelor's thesis from leaf to cell tests", "CSIR-CFTRI", "cftri"],
     ["Teamwork", "I've worked in mixed teams under a deadline", "Science and business at TUcanSense, and four days at Futury", "tucan"],
+    ["Mentoring", "I help new master's students find their feet", "Student assistant at TU Darmstadt's Department of Biology", "tuda"],
     ["Communication", "I explain science to people outside it", "Articles and videos for The Cell Community, and the Night of Science", "cell"],
     ["Initiative", "I start things and learn what they need on the way", "Lab to Market, The Cell Community and Recomp HQ", "l2m"],
     ["Adaptability", "I shift focus when a new problem comes up", "And moved from Mysuru to Darmstadt, and from the lab towards business", "tuda"],
