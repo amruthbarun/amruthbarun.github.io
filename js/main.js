@@ -59,7 +59,7 @@
   $("cOpen").onclick = $("cPics").onclick = () => near >= 0 && open(STOPS[near].id);
 
   /* the 3D only runs when it can be seen */
-  let heroSeen = true; function awake() { W.st.on = swimming() ? !(coarse && $("panel").open) : heroSeen && !$("panel").open; if (!heroSeen) $("aa").textContent = ""; }
+  let heroSeen = true, dark = false; function awake() { W.st.on = swimming() ? !(coarse && $("panel").open) : heroSeen && !dark && !$("panel").open; if (!heroSeen || dark) $("aa").textContent = ""; }
 
   /* keys on the journey: Space, Enter or Right for the next stop, E to open, F and M for light and sound, Esc to leave */
   addEventListener("keydown", e => { if (!swimming() || $("panel").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const btn = e.target.closest && e.target.closest("button,a"); if (e.code === "ArrowRight" || !btn && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); next(); } else if (e.code === "ArrowLeft" && last > 0 && W.st.auto == null) { e.preventDefault(); go(last - 1); } else if (e.code === "KeyE" && near >= 0) open(STOPS[near].id); else if (e.code === "KeyF") stain(); else if (e.code === "KeyM") sound(); else if (e.code === "Escape") { show("site"); jump("top"); } });
@@ -95,7 +95,7 @@
     if (m === "swim") { if (failed) return; if (!ready) { waiting = true; return; } }
     waiting = false; const was = swimming(); B.classList.toggle("swim", m === "swim"); B.classList.toggle("site", m !== "swim"); $("aa").textContent = ""; mouse = null;
     if (m === "swim") { scrollTo(0, 0); W.beads.forEach(b => b.near = false); W.swim(); travelling = null; button(); url("#journey"); if (!store.get().told) { store.set({ ...store.get(), told: 1 }); toast(coarse ? "Tap Next stop and I'll take you through my life, one organelle at a time." : "Press Next stop and I'll take you through my life, one organelle at a time.", 6500); } }
-    else if (was) { if (glow) { glow = false; stain(false); } W.rest(); } awake();
+    else if (was) { if (glow) { glow = false; stain(false); } W.rest(); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } awake();
   }
   function jump(id, how) { const el = $(id + "S"); if (!el) return; url(id === "top" ? "" : "#" + id); if (id === "top") scrollTo({ top: 0, behavior: how || slow() }); else el.scrollIntoView({ behavior: how || slow() }); }
   $("read2").onclick = () => { show("site"); jump("portfolio", "auto"); };
@@ -107,8 +107,8 @@
   const thumb = (p, s) => p.thumb ? [].concat(p.thumb).map(n => { const [w, h] = SIZE[n]; return `<img src="img/${n}.jpg" alt="" width="${w}" height="${h}" loading="lazy">`; }).join("") : GFX[s.id]();
   const codons = w => [...w].map(c => `<span style="--c:${KIND[AA[c][2]]}"><b>${c}</b></span>`).join("");
   $("site").innerHTML = `
-  <section id="topS" class="hero"><div class="flat" aria-hidden="true">${["AMRUTH", "ARUN", "BELAWADI"].map(w => `<span class="pep">${codons(w)}</span>`).join("")}</div>
-    <div class="say"><h1><span class="vh">Amruth Arun Belawadi. </span>I work where life science meets business.</h1><p>I'm a synthetic biology master's student at TU Darmstadt, looking for strategy, consulting and commercial roles in India from late 2027.</p><p class="row"><a class="btn hot" href="#portfolio">See my work</a><a class="btn jr" href="#journey">Take the journey</a></p></div></section>
+  <section id="topS" class="hero"><div class="stage"><div class="flat" aria-hidden="true">${["AMRUTH", "ARUN", "BELAWADI"].map(w => `<span class="pep">${codons(w)}</span>`).join("")}</div>
+    <div class="say"><h1><span class="vh">Amruth Arun Belawadi. </span>I work where life science meets business.</h1><p>I'm a synthetic biology master's student at TU Darmstadt, looking for strategy, consulting and commercial roles in India from late 2027.</p><p class="row"><a class="btn hot" href="#portfolio">See my work</a><a class="btn jr" href="#journey">Take the journey</a></p></div></div></section>
   <section id="portfolioS" class="folio"><div class="head"><h2>Portfolio</h2><div class="pick" role="group" aria-label="Show projects about">${Object.entries(GROUPS).map(([k, v]) => `<button class="btn" data-pick="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("")}</div></div>
     <div class="grid" id="grid">${PROJECTS.map(p => { const s = PAGE(p.id); return `<a class="proj" href="#${p.id}" data-g="${p.groups.join(" ")}" style="--c:${s.color}"><span class="shot">${thumb(p, s)}</span><span class="what"><small>${p.groups.map((g, i) => i ? GROUPS[g].toLowerCase() : GROUPS[g]).join(" and ")}</small><b>${s.title}</b><span>${p.line}</span></span></a>`; }).join("")}</div><p class="vh" id="count" role="status"></p></section>
   <section id="resumeS" class="cv"><div class="head"><h2>Résumé</h2><a class="me" href="#contact" aria-label="Contact Amruth"><img src="img/me.jpg" alt="Amruth" width="200" height="200"></a></div>
@@ -131,6 +131,11 @@
   const SPAN = { 1: [6], 2: [3, 3], 3: [6, 3, 3], 4: [6, 2, 2, 2], 5: [6, 3, 3, 3, 3], 6: [6, 3, 3, 2, 2, 2], 7: [6, 3, 3, 3, 3, 3, 3], 8: [6, 3, 3, 2, 2, 2, 3, 3] };
   function pick(g) { const all = [...$("grid").children], on = all.filter(a => g === "all" || a.dataset.g.split(" ").includes(g)), sp = SPAN[on.length] || []; all.forEach(a => a.hidden = !on.includes(a)); on.forEach((a, i) => { a.style.setProperty("--span", sp[i] || 2); a.classList.toggle("lead", sp[i] === 6); }); document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === g)); return on.length; }
   pick("all"); document.querySelector(".pick").onclick = e => { const b = e.target.closest("[data-pick]"); if (b) $("count").textContent = pick(b.dataset.pick) + " projects shown"; };
+  /* scrolling down from home fades the cell to black. The words and buttons switch to light partway, then move to the middle once the name has faded */
+  const say = document.querySelector(".say"), stage = say.parentNode; let lift = 0;
+  const dusk = () => { if (swimming()) return; const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .55))), k = Math.max(0, (p - .6) / .4), r = document.documentElement.style; r.setProperty("--p", p.toFixed(3)); say.classList.toggle("light", p > .4); r.setProperty("--lift", (-lift * k * k * (3 - 2 * k)).toFixed(1) + "px"); if (dark !== (p === 1)) { dark = p === 1; awake(); } };
+  const lay = () => { lift = Math.max(0, (stage.clientHeight - say.offsetHeight) / 2 - parseFloat(getComputedStyle(stage).paddingBottom)); dusk(); };
+  addEventListener("scroll", dusk, { passive: true }); addEventListener("resize", lay); document.fonts.ready.then(lay); lay();
   new IntersectionObserver(x => { heroSeen = x[x.length - 1].isIntersecting; awake(); }).observe($("topS"));
 
   /* the menu marks the section on screen; at the bottom of the page that is Contact */
