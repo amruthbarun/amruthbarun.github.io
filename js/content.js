@@ -73,10 +73,10 @@ window.STOPS = [
       "I also wanted a better training app, so I built one with AI tools. Recomp HQ plans my workouts and tracks weights, meals, sleep and progress."],
     pics: [["gym", "From \u201cThe Muscle Secret People Don\u2019t Talk About\u201d", "https://www.youtube.com/watch?v=60w35X7Yb0M"], ["recomp1", "Recomp HQ, my own app: a real training day"], ["recomp2", "My trophy room: 19 of 25 badges so far"]],
     links: [["Watch the full video", "https://www.youtube.com/watch?v=60w35X7Yb0M"], ["My YouTube channel", "https://www.youtube.com/@amrutharunbelawadi"]] },
-  { id: "next", organelle: "Exocytosis", color: "#1f9fb8", title: "What leaves the cell next", when: "India, from late 2027", from: 2027.8, lane: 2,
+  { id: "next", organelle: "Exocytosis", color: "#1f9fb8", title: "What leaves the cell next", when: "From late 2027", from: 2027.8, lane: 2,
     cell: "A vesicle meets the membrane, opens, and its contents go out into the world.",
-    body: ["After the master's I'm moving back to India to work where life science meets business: strategy, consulting and commercial roles in pharma, biotech and medtech.",
-      "If that's your world, I'd like to hear from you."],
+    body: ["After the master's I want to work where life science meets business, in pharma, biotech or medtech. I'm still exploring which side of it suits me best.",
+      "I may well end up back in India. Home is a strong pull, but nothing is fixed yet. If you work in this world, I'd like to hear from you."],
     links: [["Message me on LinkedIn", "https://www.linkedin.com/in/amrutharunbelawadi"]] }
 ];
 window.LANES = ["Study", "Research", "Science to business", "Making and sharing"];
@@ -156,7 +156,7 @@ window.RESUME = [
     ["Analysis", "Advanced Excel. Python (NumPy, Matplotlib) and R at an intermediate level"]]],
   ["Publications", "#8a4fd3", [
     ["2026", "Urban University Campus Biodiversity as a Catalyst for SDGs", "A case study from southern India"],
-    ["2024", "Properties and Applications of Zinc Oxide Nanoparticles", "A mini-review"]]],
+    ["2024", "Properties and Applications of Zinc Oxide Nanoparticles", "Mini-review, first author, Current Nanomaterials", "https://doi.org/10.2174/0124054615292106240213064923"]]],
   ["Languages", "#0f9a8f", [
     ["Native", "ಕನ್ನಡ (Kannada)"],
     ["Fluent", "English, हिन्दी (Hindi)"],
