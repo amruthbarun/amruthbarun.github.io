@@ -53,7 +53,10 @@ site: {
   function open(id, how) {
     const s = PAGE(id), p = $("panel"); if (!s) return; const j = swimming(), k = PROJECTS.findIndex(x => x.id === id), nx = j ? null : k >= 0 ? PROJECTS[(k + 1) % PROJECTS.length] : null;
     W.st.paused = true; p.style.setProperty("--c", s.color);
-    $("pBody").innerHTML = pageHTML(s) + `${j ? `<button class="btn next">${last === N - 1 ? "Contact me" : "Next stop: " + STOPS[last + 1].title}</button>` : nx ? `<button class="btn next">Next project: ${PAGE(nx.id).title}</button>` : ""}${slug(id) ? `<a class="own" href="work/${slug(id)}.html">Open this as its own page, to share</a>` : ""}`;
+    $("pBody").innerHTML = pageHTML(s) + `${j ? `<button class="btn next">${last === N - 1 ? "Contact me" : "Next stop: " + STOPS[last + 1].title}</button>` : nx ? `<button class="btn next">Next project: ${PAGE(nx.id).title}</button>` : ""}${slug(id) ? `<button class="btn own" data-url="https://amruthbarun.github.io/work/${slug(id)}.html">Share this page</button>` : ""}`;
+    const sh = $("pBody").querySelector(".own"); if (sh) sh.onclick = async () => { const u = sh.dataset.url, t = PAGE(id).title + " | Amruth Arun Belawadi"; try { if (coarse && navigator.share) return await navigator.share({ title: t, url: u }); } catch (e) { if (e && e.name === "AbortError") return; }
+      let ok = false; try { await navigator.clipboard.writeText(u); ok = true; } catch (e) { const x = document.createElement("textarea"); x.value = u; x.style.cssText = "position:fixed;opacity:0"; $("pBody").append(x); x.select(); try { ok = document.execCommand("copy"); } catch (e2) { } x.remove(); }
+      sh.textContent = ok ? "Link copied" : "Link: " + u.replace("https://", ""); setTimeout(() => sh.textContent = "Share this page", 2600); };
     const b = $("pBody").querySelector(".next"); if (b) b.onclick = () => { if (nx) return open(nx.id, "swap"); shut(); next(); };
     if (how !== "none") url("#" + id, how !== "swap" && !p.open); if (!p.open) p.showModal(); p.scrollTop = 0; awake();
   }

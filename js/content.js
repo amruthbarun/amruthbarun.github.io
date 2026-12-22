@@ -146,7 +146,8 @@ window.RESUME = [
     ["2024 to 2025", "Editorial Head, Institution's Innovation Council", "JSS Science and Technology University", "jss"]]],
   ["Education", "#19a46f", [
     ["2025 to 2027", "MSc Synthetic Biology", "TU Darmstadt", "tuda"],
-    ["2021 to 2025", "B.E. Biotechnology, distinction, 9.7 CGPA", "JSS Science and Technology University, Mysuru", "jss"],
+    ["2021 to 2025", "B.E. Biotechnology, distinction, 9.7 CGPA", "JSS Science and Technology University, Mysuru", "jss"]]],
+  ["Training", "#d4a017", [
     ["Jul 2025", "Clinical Research Management programme", "JSS Hospital, Mysuru", "jss"],
     ["2024", "Computational neuroscience, 128 hours", "Neuromatch Academy", "labs"]]],
   ["Awards", "#c23fa0", [
@@ -158,14 +159,13 @@ window.RESUME = [
     ["Stakeholder interviews", "36 interviews with patients, neurologists, therapists and families", "TUcanSense", "tucan"],
     ["Business plans", "I contributed to our team's business plan", "TUcanSense", "tucan"],
     ["Market entry", "We chose specialised Parkinson's clinics as the first market", "TUcanSense", "tucan"],
-    ["Market sizing", "Estimating how big a market is"],
+    ["Market sizing", "We sized the market for our sensor: TAM, SAM and SOM", "TUcanSense", "tucan"],
     ["Desk research", "I built a cancer therapy proposal from published research", "The PD-L1 proposal", "immuno"],
     ["Public affairs", "I led our public affairs and social media", "TUcanSense", "tucan"],
     ["Excel, advanced", "I use it across my research projects", "TUcanSense, CSIR-CFTRI, the biohackathon and the PD-L1 proposal", "research"],
     ["Python, intermediate", "I coded with NumPy and Matplotlib for 128 hours", "Computational neuroscience at Neuromatch Academy", "labs"],
-    ["R, intermediate", "I used it in my bachelor's thesis", "CSIR-CFTRI", "cftri"],
-    ["Lab methods", "HPLC, antioxidant and enzyme assays, cell culture and western blotting", "My bachelor's thesis at CSIR-CFTRI", "cftri"],
-    ["Languages", "Kannada (native), English and Hindi (fluent), German (learning)", "Mysuru is home, and I'm learning German in Darmstadt", "home"]]],
+    ["R, intermediate", "Graphs, visualisation and statistical validation of my results", "My bachelor's thesis at CSIR-CFTRI", "cftri"],
+    ["Lab methods", "HPLC, antioxidant and enzyme assays, cell culture and western blotting", "My bachelor's thesis at CSIR-CFTRI", "cftri"]]],
   ["Soft skills", "#1f9fb8", [
     ["Preparation", "I learn a topic properly before I present it", "Including the questions people are likely to ask"],
     ["Independence", "I took my bachelor's thesis from leaf to cell tests", "CSIR-CFTRI", "cftri"],
