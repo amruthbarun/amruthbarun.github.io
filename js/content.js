@@ -155,8 +155,10 @@ window.RESUME = [
     ["2025 and 2026", "Deutschlandstipendium x2", "Sponsored by the Fritz and Margot Faudi Foundation", "tuda"],
     ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
   ["Skills", "#2b7fd9", [
-    ["Business", "Stakeholder interviews, business plans, market entry, market sizing, public affairs"],
-    ["Analysis", "Advanced Excel. Python (NumPy, Matplotlib) and R at an intermediate level"]]],
+    ["Business", ["Stakeholder interviews", "Business plans", "Market entry", "Market sizing", "Desk research", "Public affairs"]],
+    ["Analysis", ["Excel, advanced", "Python with NumPy and Matplotlib, intermediate", "R, intermediate"]],
+    ["Lab", ["HPLC", "Antioxidant and enzyme assays", "Cell culture", "Western blotting"]],
+    ["Languages", ["Kannada, native", "English, fluent", "Hindi, fluent", "German, learning"]]]],
   ["Soft skills", "#1f9fb8", [
     ["Preparation", "I learn a topic properly before I present it", "Including the questions people are likely to ask"],
     ["Independence", "I took my bachelor's thesis from leaf to cell tests", "CSIR-CFTRI", "cftri"],
