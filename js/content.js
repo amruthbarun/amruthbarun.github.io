@@ -155,11 +155,17 @@ window.RESUME = [
     ["2025 and 2026", "Deutschlandstipendium x2", "Sponsored by the Fritz and Margot Faudi Foundation", "tuda"],
     ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
   ["Skills", "#2b7fd9", [
-    /* a skill is a plain word, or [skill, id of the page where I used it, its name] */
-    ["Business", [["Stakeholder interviews", "tucan", "TUcanSense"], ["Business plans", "tucan", "TUcanSense"], ["Market entry", "tucan", "TUcanSense"], "Market sizing", ["Desk research", "immuno", "the PD-L1 proposal"], ["Public affairs", "tucan", "TUcanSense"]]],
-    ["Analysis", ["Excel, advanced", "Python with NumPy and Matplotlib, intermediate", "R, intermediate"]],
-    ["Lab", [["HPLC", "cftri", "CSIR-CFTRI"], ["Antioxidant and enzyme assays", "cftri", "CSIR-CFTRI"], ["Cell culture", "cftri", "CSIR-CFTRI"], ["Western blotting", "cftri", "CSIR-CFTRI"]]],
-    ["Languages", [["Kannada, native", "home", "Mysuru"], ["English, fluent", "home", "Mysuru"], ["Hindi, fluent", "home", "Mysuru"], ["German, learning", "tuda", "MSc Synthetic Biology"]]]]],
+    ["Stakeholder interviews", "36 interviews with patients, neurologists, therapists and families", "TUcanSense", "tucan"],
+    ["Business plans", "I contributed to our team's business plan", "TUcanSense", "tucan"],
+    ["Market entry", "We chose specialised Parkinson's clinics as the first market", "TUcanSense", "tucan"],
+    ["Market sizing", "Estimating how big a market is"],
+    ["Desk research", "I built a cancer therapy proposal from published research", "The PD-L1 proposal", "immuno"],
+    ["Public affairs", "I led our public affairs and social media", "TUcanSense", "tucan"],
+    ["Excel, advanced", "I use it across my research projects", "TUcanSense, CSIR-CFTRI, the biohackathon and the PD-L1 proposal", "research"],
+    ["Python, intermediate", "I coded with NumPy and Matplotlib for 128 hours", "Computational neuroscience at Neuromatch Academy", "labs"],
+    ["R, intermediate", "I used it in my bachelor's thesis", "CSIR-CFTRI", "cftri"],
+    ["Lab methods", "HPLC, antioxidant and enzyme assays, cell culture and western blotting", "My bachelor's thesis at CSIR-CFTRI", "cftri"],
+    ["Languages", "Kannada (native), English and Hindi (fluent), German (learning)", "Mysuru is home, and I'm learning German in Darmstadt", "home"]]],
   ["Soft skills", "#1f9fb8", [
     ["Preparation", "I learn a topic properly before I present it", "Including the questions people are likely to ask"],
     ["Independence", "I took my bachelor's thesis from leaf to cell tests", "CSIR-CFTRI", "cftri"],
