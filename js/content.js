@@ -155,10 +155,11 @@ window.RESUME = [
     ["2025 and 2026", "Deutschlandstipendium x2", "Sponsored by the Fritz and Margot Faudi Foundation", "tuda"],
     ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
   ["Skills", "#2b7fd9", [
-    ["Business", ["Stakeholder interviews", "Business plans", "Market entry", "Market sizing", "Desk research", "Public affairs"]],
+    /* a skill is a plain word, or [skill, id of the page where I used it, its name] */
+    ["Business", [["Stakeholder interviews", "tucan", "TUcanSense"], ["Business plans", "tucan", "TUcanSense"], ["Market entry", "tucan", "TUcanSense"], "Market sizing", ["Desk research", "immuno", "the PD-L1 proposal"], ["Public affairs", "tucan", "TUcanSense"]]],
     ["Analysis", ["Excel, advanced", "Python with NumPy and Matplotlib, intermediate", "R, intermediate"]],
-    ["Lab", ["HPLC", "Antioxidant and enzyme assays", "Cell culture", "Western blotting"]],
-    ["Languages", ["Kannada, native", "English, fluent", "Hindi, fluent", "German, learning"]]]],
+    ["Lab", [["HPLC", "cftri", "CSIR-CFTRI"], ["Antioxidant and enzyme assays", "cftri", "CSIR-CFTRI"], ["Cell culture", "cftri", "CSIR-CFTRI"], ["Western blotting", "cftri", "CSIR-CFTRI"]]],
+    ["Languages", [["Kannada, native", "home", "Mysuru"], ["English, fluent", "home", "Mysuru"], ["Hindi, fluent", "home", "Mysuru"], ["German, learning", "tuda", "MSc Synthetic Biology"]]]]],
   ["Soft skills", "#1f9fb8", [
     ["Preparation", "I learn a topic properly before I present it", "Including the questions people are likely to ask"],
     ["Independence", "I took my bachelor's thesis from leaf to cell tests", "CSIR-CFTRI", "cftri"],
