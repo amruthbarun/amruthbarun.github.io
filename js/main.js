@@ -18,15 +18,17 @@ site: {
   const cards = s => s.cards ? `<div class="cards">${s.cards.map(c => `<a href="https://www.thecellcommunity.com/post/${c[3]}" target="_blank" rel="noopener"><img src="${BASE}img/${c[0]}.jpg" alt="" loading="lazy"><b>${c[1]}</b><span>${c[2]}</span></a>`).join("")}</div>` : "";
   const gfx = s => window.GFX && GFX[s.id] ? `<figure class="gfx">${GFX[s.id]()}</figure>` : "";
 
-  /* chapters as a chain of residues */
-  $("chain").innerHTML = STOPS.map((s, i) => `<button data-i="${i}" style="--c:${s.color}" aria-label="${s.organelle}: ${s.title}"><span>${s.title}<small>${s.organelle}</small></span></button>`).join("");
-  const progress = () => STOPS.forEach((s, i) => $("chain").children[i].classList.toggle("seen", seen.has(s.id))); progress();
-  $("chain").onclick = e => { const b = e.target.closest("button"); if (b) { b.blur(); go(+b.dataset.i); } };
+  /* the stops, as a list down the side. On a phone it folds into one button */
+  $("chain").innerHTML = `<button id="chainBtn" class="btn" aria-expanded="false" aria-controls="chainList">Stops <b id="chainN">1 of ${N}</b></button><ol id="chainList">${STOPS.map((s, i) => `<li><button data-i="${i}" style="--c:${s.color}" aria-label="Stop ${i + 1}, ${s.organelle}: ${s.title}"><span>${s.title}</span><i></i></button></li>`).join("")}</ol>`;
+  const stopBtns = [...$("chainList").querySelectorAll("button")], fold = v => { $("chain").classList.toggle("open", v); $("chainBtn").setAttribute("aria-expanded", v); };
+  const progress = () => STOPS.forEach((s, i) => stopBtns[i].classList.toggle("seen", seen.has(s.id))); progress();
+  $("chain").onclick = e => { if (e.target.closest("#chainBtn")) return fold(!$("chain").classList.contains("open")); const b = e.target.closest("button[data-i]"); if (b) { b.blur(); fold(false); go(+b.dataset.i); } };
+  addEventListener("pointerdown", e => { if (!(e.target.closest && e.target.closest("#chain"))) fold(false); });
   $("labels").innerHTML = STOPS.map((s, i) => `<button tabindex="-1" data-i="${i}" style="--c:${s.color}">${s.organelle}<small>${s.title}</small></button>`).join(""); const tags = [...$("labels").children];
   $("labels").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
-  const label = $("nextStop").firstElementChild, sub = $("nextStop").lastElementChild; let travelling = null, glow = false;
+  const label = $("nextStop").firstElementChild, sub = $("nextStop").lastElementChild; let travelling = null;
   function button() { const going = W.st.auto != null; if (going === travelling) return; travelling = going; const at = going ? W.st.auto : near, end = !going && at === N - 1; $("nextStop").disabled = going; $("nextStop").classList.toggle("going", going); label.textContent = going ? "On the way" : end ? "Contact me" : "Next stop"; sub.textContent = going ? STOPS[at].title : end ? "That was the whole journey" : STOPS[(at + 1) % N].title; }
-  function go(i) { if (glow) { glow = false; stain(false); } last = i; W.goTo(i); fill(i, true); travelling = null; button(); }
+  function go(i) { last = i; W.goTo(i); fill(i, true); travelling = null; button(); }
   let last = 0; const next = () => { if (W.st.auto != null) return; if (last === N - 1) { show("site"); return jump("contact"); } go(last + 1); };
   $("nextStop").onclick = next;
 
@@ -39,8 +41,8 @@ site: {
   }
   const done = {}, outcome = (id, t) => { done[id] = t; if (near >= 0 && STOPS[near].id === id) $("cTry").textContent = t; }; // what the experiment at a stop showed
   function onNear(i) {
-    near = i; [...$("chain").children].forEach((b, k) => b.classList.toggle("here", k === i)); if (i < 0 && W.st.auto == null) $("card").hidden = true; $("sig").hidden = !(i >= 0 && STOPS[i].id === "tucan"); if (i < 0) return;
-    last = i; travelling = null; button(); const s = STOPS[i]; fill(i, false);
+    near = i; stopBtns.forEach((b, k) => { b.classList.toggle("here", k === i); k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); }); if (i < 0 && W.st.auto == null) $("card").hidden = true; $("sig").hidden = !(i >= 0 && STOPS[i].id === "tucan"); if (i < 0) return;
+    last = i; travelling = null; button(); const s = STOPS[i]; fill(i, false); $("chainN").textContent = `${i + 1} of ${N}`; const half = i >= STOPS.findIndex(x => x.id === "tuda"); if (half && !lit) toast("Halfway. The cell starts to glow green."); stain(half);
     if (!seen.has(s.id)) { seen.add(s.id); store.set({ ...store.get(), seen: [...seen] }); progress(); }
   }
   /* one page per project or chapter. It has its own address, so it can be shared and the Back button closes it */
@@ -63,13 +65,12 @@ site: {
   /* the 3D only runs when it can be seen */
   let heroSeen = true, dark = false; function awake() { W.st.on = swimming() ? !(coarse && $("panel").open) : heroSeen && !dark && !$("panel").open; if (!heroSeen || dark) $("aa").textContent = ""; }
 
-  /* keys on the journey: Space, Enter or Right for the next stop, E to open, F and M for light and sound, Esc to leave */
-  addEventListener("keydown", e => { if (!swimming() || $("panel").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const btn = e.target.closest && e.target.closest("button,a"); if (e.code === "ArrowRight" || !btn && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); next(); } else if (e.code === "ArrowLeft" && last > 0 && W.st.auto == null) { e.preventDefault(); go(last - 1); } else if (e.code === "KeyE" && near >= 0) open(STOPS[near].id); else if (e.code === "KeyF") stain(); else if (e.code === "KeyM") sound(); else if (e.code === "Escape") { show("site"); jump("top"); } });
+  /* keys on the journey: Space, Enter or Right for the next stop, E to open, Esc to leave */
+  addEventListener("keydown", e => { if (!swimming() || $("panel").open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const btn = e.target.closest && e.target.closest("button,a"); if (e.code === "ArrowRight" || !btn && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); next(); } else if (e.code === "ArrowLeft" && last > 0 && W.st.auto == null) { e.preventDefault(); go(last - 1); } else if (e.code === "KeyE" && near >= 0) open(STOPS[near].id); else if (e.code === "Escape") { show("site"); jump("top"); } });
   const cv = $("gl"); addEventListener("pointermove", e => hover(e), { passive: true });
   for (const t of ["selectstart", "contextmenu"]) document.addEventListener(t, e => { if (swimming() && !(e.target.closest && e.target.closest("dialog")) && e.cancelable) e.preventDefault(); });
-  function stain(v) { const on = v ?? $("stain").getAttribute("aria-pressed") !== "true"; $("stain").setAttribute("aria-pressed", on); B.classList.toggle("dark", on); W.stain(on); }
-  function sound() { const on = $("snd").getAttribute("aria-pressed") !== "true"; $("snd").setAttribute("aria-pressed", on); W.sound(on); }
-  $("stain").onclick = () => stain(); $("snd").onclick = sound;
+  /* fluorescence comes on by itself from halfway, the MSc stop, where the cell starts making green fluorescent protein. Sound is always on during the journey */
+  let lit = false; function stain(v) { if (v === lit) return; lit = v; B.classList.toggle("dark", v); W.stain(v); }
 
   /* the name on the first screen: point at a letter to see its amino acid */
   let mouse = null; const hover = e => mouse = heroSeen && e.target.closest && !e.target.closest("a,button") ? [e.clientX, e.clientY] : null; addEventListener("pointerdown", hover);
@@ -82,7 +83,7 @@ site: {
   const hooks = {
     near: onNear,
     bind: n => { peak = 1; outcome("tucan", "Bound. The receptor opened and the signal jumped."); },
-    part: (n, k) => { if (k === 4) { outcome("tuda", "Circuit complete. The cell now makes green fluorescent protein."); if ($("stain").getAttribute("aria-pressed") !== "true") { glow = true; stain(true); } } },
+    part: (n, k) => { if (k === 4) { outcome("tuda", "Circuit complete. The cell now makes green fluorescent protein."); } },
     cut: (n, t) => { if (n === t) outcome("futury", "All the textile is digested. Feedstock ready."); },
     tick(st, proj) {
       if (st.mode === "intro") { nameTag(proj); } else if ($("aa").textContent) $("aa").textContent = "";
@@ -96,8 +97,8 @@ site: {
   function show(m) {
     if (m === "swim") { if (failed) return; if (!ready) { waiting = true; return; } }
     waiting = false; const was = swimming(); B.classList.toggle("swim", m === "swim"); B.classList.toggle("site", m !== "swim"); $("aa").textContent = ""; mouse = null;
-    if (m === "swim") { scrollTo(0, 0); W.beads.forEach(b => b.near = false); W.swim(); travelling = null; button(); url("#journey"); if (!store.get().told) { store.set({ ...store.get(), told: 1 }); toast(coarse ? "Tap Next stop and I'll take you through my life, one organelle at a time." : "Press Next stop and I'll take you through my life, one organelle at a time.", 6500); } }
-    else if (was) { if (glow) { glow = false; stain(false); } W.rest(); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } awake();
+    if (m === "swim") { scrollTo(0, 0); W.sound(true); W.beads.forEach(b => b.near = false); W.swim(); travelling = null; button(); url("#journey"); if (!store.get().told) { store.set({ ...store.get(), told: 1 }); toast(coarse ? "Tap Next stop and I'll take you through my life, one organelle at a time." : "Press Next stop and I'll take you through my life, one organelle at a time.", 6500); } }
+    else if (was) { stain(false); fold(false); W.rest(); requestAnimationFrame(() => dispatchEvent(new Event("scroll"))); } awake();
   }
   function jump(id, how) { const el = $(id + "S"); if (!el) return; url(id === "top" ? "" : "#" + id); if (id === "top") scrollTo({ top: 0, behavior: how || slow() }); else el.scrollIntoView({ behavior: how || slow() }); }
   $("read2").onclick = () => { show("site"); jump("portfolio", "auto"); };
