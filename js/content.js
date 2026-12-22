@@ -137,23 +137,23 @@ window.SLUGS = { home: "mysuru", jss: "be-biotechnology", labs: "internships", t
 /* Résumé: [when, what, detail, id of the page it opens] */
 window.RESUME = [
   ["Experience", "#e8641b", [
-    ["Feb to Sep 2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan"],
+    ["Feb to Sep 2026", "Public affairs and social media lead", "TUcanSense, TU Darmstadt's SensUs team", "tucan", "Also the business plan and documentation"],
     ["Dec 2026 to now", "Founder", "Lab to Market", "l2m"],
-    ["Oct 2026 to Mar 2027", "Student assistant, mentoring new master's students", "Department of Biology, TU Darmstadt", "tuda"],
+    ["Oct 2026 to Mar 2027", "Student assistant", "Department of Biology, TU Darmstadt", "tuda", "Mentoring master's students"],
     ["2022 to now", "Co-founder and writer", "The Cell Community", "cell"],
-    ["Nov 2024 to May 2025", "Intern and bachelor's thesis, Microbial Fermentation Technology", "CSIR-CFTRI, Mysuru", "cftri"],
-    ["Jul to Aug 2024", "Intern, Bioinformatics and Biotechnology", "JSS AHER, Mysuru", "labs"],
-    ["2024 to 2025", "Editorial Head, Institution's Innovation Council", "JSS Science and Technology University", "jss"]]],
+    ["Nov 2024 to May 2025", "Intern", "CSIR-CFTRI, Mysuru, Microbial Fermentation Technology", "cftri", "My bachelor's thesis"],
+    ["Jul to Aug 2024", "Intern", "JSS AHER, Mysuru, Bioinformatics and Biotechnology", "labs"],
+    ["2024 to 2025", "Editorial Head", "Institution's Innovation Council, JSS Science and Technology University", "jss"]]],
   ["Education", "#19a46f", [
     ["2025 to 2027", "MSc Synthetic Biology", "TU Darmstadt", "tuda"],
-    ["2021 to 2025", "B.E. Biotechnology, distinction, 9.7 CGPA", "JSS Science and Technology University, Mysuru", "jss"]]],
+    ["2021 to 2025", "B.E. Biotechnology", "JSS Science and Technology University, Mysuru", "jss", "Distinction, 9.7 CGPA"]]],
   ["Training", "#d4a017", [
-    ["Jul 2025", "Clinical Research Management programme", "JSS Hospital, Mysuru", "jss"],
-    ["2024", "Computational neuroscience, 128 hours", "Neuromatch Academy", "labs"]]],
+    ["Jul 2025", "Clinical Research Management", "JSS Hospital, Mysuru", "jss"],
+    ["2024", "Computational neuroscience", "Neuromatch Academy", "labs", "128 hours"]]],
   ["Awards", "#c23fa0", [
-    ["2026", "2nd for Public Inspiration, 3rd for Translation Potential", "SensUs, Eindhoven", "tucan"],
-    ["Jul 2026", "2nd place, Start-up Summer School", "Futury", "futury"],
-    ["2025 and 2026", "Deutschlandstipendium x2", "Sponsored by the Fritz and Margot Faudi Foundation", "tuda"],
+    ["2026", "2nd and 3rd place", "SensUs, Eindhoven", "tucan", "Public Inspiration, and Translation Potential"],
+    ["Jul 2026", "2nd place", "Futury Start-up Summer School", "futury"],
+    ["2025 and 2026", "Deutschlandstipendium x2", "Fritz and Margot Faudi Foundation", "tuda"],
     ["Mar 2024", "Community Impact Award", "Bversity biohackathon, Bengaluru", "hack"]]],
   ["Skills", "#2b7fd9", [
     ["Stakeholder interviews", "36 interviews with patients, neurologists, therapists and families", "TUcanSense", "tucan"],
