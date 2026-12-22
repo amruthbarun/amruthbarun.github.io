@@ -124,7 +124,7 @@ window.Cell = (() => {
     const g = new T.CylinderGeometry(.34, .34, 1, 10); for (let i = 0; i < 17; i++) bonds.push(add(g, M("#fff0c9", "#ffffff")));
   }
   function heroSpot(i, out) { // the name written large, in front of the intro camera
-    let r = 0, k = i; while (k >= ROWS[r]) k -= ROWS[r++]; const tall = cam.aspect < .85, h = Math.tan(cam.fov * Math.PI / 360) * 30, w = h * cam.aspect, gap = tall ? w * 2 * .92 / 8 : Math.min(w * 2 * .92 / 8, h * .345); const x0 = -gap * 3.5, y0 = tall ? h * .68 : h * .63;
+    let r = 0, k = i; while (k >= ROWS[r]) k -= ROWS[r++]; const tall = cam.aspect < .85, h = Math.tan(cam.fov * Math.PI / 360) * 30, w = h * cam.aspect, gap = tall ? w * 2 * .92 / 8 : Math.min(w * 2 * .92 / 8, h * .345) * .7; const x0 = tall ? -gap * 3.5 : -w * .9 + gap * .5, y0 = tall ? h * .68 : h * .63;
     out.copy(cam.position).addScaledVector(hero.r, x0 + k * gap).addScaledVector(hero.u, y0 - r * gap * 1.02 + (still ? 0 : Math.sin(st.t * 1.3 + i * .55) * gap * .06)).addScaledVector(hero.f, 30); return gap * .49;
   }
   const hero = {};
