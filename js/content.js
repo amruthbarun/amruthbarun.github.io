@@ -66,7 +66,7 @@ window.STOPS = [
     cell: "Sorts what the cell has made, packs it and ships it to where it is needed.",
     body: ["My channel on how discoveries become products: biotech, medtech and pharma news, wild start-up bets, and how it all works.",
       "Every story sits somewhere on the path from lab to market, and every claim has a source."],
-    links: [["Visit the website", "https://labtomarket.github.io"], ["Follow on Instagram", "https://www.instagram.com/longfuse.bio"]] },
+    links: [["Visit the website", "https://longfusebio.github.io"], ["Follow on Instagram", "https://www.instagram.com/longfuse.bio"]] },
   { id: "gym", organelle: "Mitochondrion", color: "#f0562b", title: "The gym, and Recomp HQ", when: "Ongoing", from: 2026.9, lane: 3,
     cell: "The powerhouse of the cell. Obviously.",
     body: ["I played tennis at state level, and kept at it for more than eight years. Now it's the gym and cycling.",
